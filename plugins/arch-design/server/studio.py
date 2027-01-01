@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11,<3.14"
-# dependencies = ["shapely>=2.0.5", "numpy", "ezdxf>=1.3", "pillow", "mcp>=1.12,<2"]
+# dependencies = ["shapely>=2.0.5", "numpy", "ezdxf>=1.3", "pillow", "openpyxl>=3.1", "mcp>=1.12,<2"]
 # ///
 """건축 기획설계 자동화: MCP 서버 + 명령줄 + 입력 화면.
   MCP 서버   uv run studio.py
@@ -8,7 +8,7 @@
   입력 화면   uv run studio.py web"""
 import datetime, json, os, pathlib, re, shutil, subprocess, sys, threading
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import core, drawings, geo, law, report, scene
+import core, cost, drawings, geo, law, report, scene
 
 HERE = pathlib.Path(__file__).parent
 ROOT = lambda: pathlib.Path(os.environ.get("ARCH_OUT") or pathlib.Path.cwd()/"건축기획").resolve()
@@ -177,6 +177,15 @@ def make_report(d, final):
     return report.build(d, B, SC, final, f/"렌더", f/f"{f.name}_검토서.pdf")
 
 
+def estimate(d, final, B=None):
+    """모든 설계안의 건축비와 수식이 살아 있는 엑셀."""
+    B = B or buildings(d); f = folder(d["name"])
+    if not 0 <= final < len(B):
+        raise ValueError(f"설계안 번호는 1~{len(B)} 중 하나입니다.")
+    x = cost.excel(B, d.get("cost"), final, d["name"], f/f"{f.name}_건축비.xlsx")
+    return x, [cost.summary(b, d.get("cost")) for b in B]
+
+
 def claude_specs(d, model_name):
     """Claude Code가 깔려 있으면 선택한 모델에게 설계안을 받는다."""
     exe = shutil.which("claude")
@@ -199,8 +208,9 @@ SPEC_HELP = """설계안 하나 = {"name":"A안 이름","concept":"한 문장 �
 
 
 def run_all(inp, quality="draft", say=print):
-    a = {k: v for k, v in inp.items() if k not in ("specs", "final", "model") and v not in (None, "")}
-    say("1/6 대지와 주변을 조사합니다"); d = analyze(**a)
+    a = {k: v for k, v in inp.items() if k not in ("specs", "final", "model", "cost") and v not in (None, "")}
+    co = cost.options(inp.get("cost"))
+    say("1/6 대지와 주변을 조사합니다"); d = analyze(**a); d["cost"] = co
     sp = inp.get("specs")
     if not sp and inp.get("model") not in (None, "", "없음"):
         say("2/6 Claude가 설계안을 구상합니다")
@@ -219,16 +229,16 @@ def run_all(inp, quality="draft", say=print):
         for i in range(len(B)):
             say(f"5/6 실사 렌더링: {B[i]['name']}"); render(d, i, ("street", "aerial"), "draft", glb=i == fi)
         render(d, fi, ("street", "dusk", "aerial") if quality == "final" else ("dusk",), quality)
-    say("6/6 A4 보고서를 만듭니다"); pdf, htm = make_report(d, fi)
+    say("6/6 건축비와 A4 보고서를 만듭니다"); xl, ce = estimate(d, fi, B); pdf, htm = make_report(d, fi)
     say(f"완료: {folder(d['name'])}")
-    return {"폴더": str(folder(d["name"])), "보고서": str(pdf or htm), "기준안": B[fi]["name"], "설계안": [core.summary(b) for b in B], "알림": d["notes"]}
+    return {"폴더": str(folder(d["name"])), "보고서": str(pdf or htm), "건축비 엑셀": str(xl), "건축비": ce, "기준안": B[fi]["name"], "설계안": [core.summary(b) for b in B], "알림": d["notes"]}
 
 
 # ---------- MCP ----------
 def serve():
     from mcp.server.fastmcp import FastMCP, Image
     import anyio
-    m = FastMCP("arch-design", instructions="주소와 조건으로 대지 분석, 법규 검토, 매스 설계, 도면, 3D 모델, 실사 렌더링, A4 보고서를 만든다. 순서: analyze_site → propose_mass(직접 구상한 설계안을 넣는다) → make_drawings·make_model → render → make_report. 알림과 '확인 필요' 항목은 사용자에게 그대로 전한다.")
+    m = FastMCP("arch-design", instructions="주소와 조건으로 대지 분석, 법규 검토, 매스 설계, 도면, 3D 모델, 실사 렌더링, A4 보고서를 만든다. 순서: analyze_site → propose_mass(직접 구상한 설계안을 넣는다) → make_drawings·make_model → render → estimate_cost → make_report. 알림과 '확인 필요' 항목은 사용자에게 그대로 전한다.")
     J = lambda x: json.dumps(x, ensure_ascii=False, indent=1)
 
     @m.tool()
@@ -269,6 +279,16 @@ def serve():
             im = I.open(p); im.thumbnail((960, 600)); b = io.BytesIO(); im.save(b, "JPEG", quality=80)
             out += [str(p), Image(data=b.getvalue(), format="jpeg")]
         return out
+
+    @m.tool()
+    async def estimate_cost(project: str, design: int = 1, unit_py: float | None = None, demolition: float | None = None, civil: float | None = None, design_rate: float | None = None,
+                            supervision_rate: float | None = None, etc_rate: float | None = None, reserve_rate: float | None = None) -> str:
+        """모든 설계안의 건축비를 낮음·기준·높음으로 산정하고 design(기준안 번호)을 첫 장에 둔 엑셀을 만든다. 금액은 만원.
+        unit_py: 시공사 견적의 평당 공사비(만원, 부가세 별도). demolition: 철거비. civil: 토목·흙막이 비용. *_rate: 설계·감리·인입 등·예비비 비율(%).
+        입력값은 프로젝트에 저장되어 보고서에도 쓰인다. 비운 값은 이전 입력을 지우고 공개 자료 단가나 가정 비율로 돌아간다. 알림은 사용자에게 그대로 전한다."""
+        d = load(project); d["cost"] = cost.options(dict(unit_py=unit_py, demolition=demolition, civil=civil, design_rate=design_rate, supervision_rate=supervision_rate, etc_rate=etc_rate, reserve_rate=reserve_rate))
+        x, r = await anyio.to_thread.run_sync(lambda: estimate(d, design-1)); save(d)
+        return J({"엑셀": str(x), "설계안": r})
 
     @m.tool(name="make_report")
     async def _report(project: str, final_design: int = 1) -> str:

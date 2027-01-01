@@ -1,6 +1,6 @@
 # 건축 기획설계 자동화 (arch-design)
 
-대지 주소와 조건을 넣으면 대지 분석 → 법규 검토 → 설계안 3개 → 도면 → 3D 모델 → 실사 렌더링 → A4 검토서를 만든다.
+대지 주소와 조건을 넣으면 대지 분석 → 법규 검토 → 설계안 3개 → 도면 → 3D 모델 → 실사 렌더링 → 건축비 → A4 검토서를 만든다.
 
 ## 쓰는 방법
 
@@ -27,6 +27,7 @@ uv run --no-project --script plugins/arch-design/server/studio.py web
 | 파일 | 내용 |
 |---|---|
 | `이름_검토서.pdf` | A4 출력용 보고서 |
+| `이름_건축비.xlsx` | 면적, 단가, 비율을 바꾸면 다시 계산되는 건축비 산출표 |
 | `3D모델.html` | 돌려 보고 층별로 잘라 보는 모델(인터넷 불필요) |
 | `도면/*.svg`, `도면/*.dxf` | 평면도, 입면도, 단면도와 캐드 파일 |
 | `렌더/*.jpg`, `*_모델.glb` | 렌더링 그림, 블렌더·스케치업용 모델 |
@@ -34,6 +35,7 @@ uv run --no-project --script plugins/arch-design/server/studio.py web
 ## 자료와 한계
 
 - 건폐율과 용적률은 사용자 입력값, 조례(서울·용인 일부), 시행령 상한 순으로 쓰며 근거를 표에 적는다. 다른 지역 조례는 `server/law.py`의 `ORDINANCE`에 더한다.
+- 건축비는 공사비에 설계·감리, 인입 등, 예비비, 취득세, 부가세를 더한 개략 금액이다. 단가와 근거는 `server/cost.py`의 `UNIT`에 있다. 2027. 1. 1.에 웹 검색으로 찾은 2차 자료이며 한국부동산원 단가표 원문과 대조하지 않았다. 시공사 견적이 있으면 평당 단가를 넣는다.
 - 주변 건물·도로는 OpenStreetMap 기여자(ODbL), 위성사진은 Esri World Imagery다. 외부에 배포할 때는 각 이용 조건을 확인한다.
 - 글꼴은 함렛(OFL), 3D 뷰어는 three.js(MIT)를 쓴다.
 - 기획 검토용이며 인허가 도서가 아니다.
@@ -41,5 +43,5 @@ uv run --no-project --script plugins/arch-design/server/studio.py web
 ## 시험
 
 ```bash
-uv run --no-project --with shapely --with numpy --with ezdxf --with pillow --with "mcp<2" python plugins/arch-design/tests/test_arch.py
+uv run --no-project --with shapely --with numpy --with ezdxf --with pillow --with openpyxl --with "mcp<2" python plugins/arch-design/tests/test_arch.py
 ```

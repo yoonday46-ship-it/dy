@@ -3,7 +3,7 @@ import io, json, os, pathlib, random, sys, tempfile, unittest
 from unittest import mock
 SRV = pathlib.Path(__file__).parents[1]/"server"
 sys.path.insert(0, str(SRV))
-import core, geo, law, studio
+import core, cost, geo, law, studio
 from shapely import affinity
 from shapely.ops import unary_union
 
@@ -84,6 +84,27 @@ class Mass(unittest.TestCase):
             self.assertAlmostEqual(S["poly"].area, 300); self.assertAlmostEqual(S["poly"].bounds[1], 0, 6)
 
 
+class Cost(unittest.TestCase):
+    def bld(self, *uses, **k):
+        S = core.make_site([[0, 0], [15, 0], [15, 20], [0, 20]]); return core.build(S, brief(S, "제2종일반주거지역", "서울", uses), {**core.PRESETS[0], **k})
+
+    def test_by_hand(self):
+        """입력 단가로 계산한 금액을 식을 따로 세워 맞춰 본다."""
+        b = self.bld("업무시설", ground="전체"); o = dict(unit_py=1000, civil=5000, design_rate=5, supervision_rate=2, etc_rate=3, reserve_rate=5)
+        w = b["gfa"]/3.305785*1000+5000
+        self.assertAlmostEqual(cost.estimate(b, o)["total"][1], w*(1.15+.0316*1.10+.1*1.07), delta=5)
+
+    def test_levels_and_flags(self):
+        e = cost.estimate(self.bld("근린생활시설", "다가구주택"))
+        self.assertTrue(e["total"][0] < e["total"][1] < e["total"][2])
+        self.assertEqual(e["total"], [sum(r[1][i] for r in e["rows"]) for i in range(3)])
+        self.assertTrue(any("85㎡" in n for n in e["notes"]) and any("철거" in n for n in e["notes"]))
+        self.assertTrue(any("공개 단가를 찾지 못해" in n for n in cost.estimate(self.bld("의료시설"))["notes"]))
+        for bad in ({"unit_py": 8500000}, {"civil": -1}, {"평당": 800}, {"reserve_rate": "5"}):
+            with self.assertRaises(ValueError):
+                cost.options(bad)
+
+
 class Studio(unittest.TestCase):
     def setUp(self):
         self.t = tempfile.TemporaryDirectory(); self.addCleanup(self.t.cleanup)
@@ -130,13 +151,16 @@ class Studio(unittest.TestCase):
             async with stdio_client(p) as (r, w), ClientSession(r, w) as s:
                 await s.initialize()
                 names = {t.name for t in (await s.list_tools()).tools}
-                self.assertEqual(names, {"analyze_site", "propose_mass", "make_drawings", "make_model", "render", "make_report"})
+                self.assertEqual(names, {"analyze_site", "propose_mass", "make_drawings", "make_model", "render", "estimate_cost", "make_report"})
                 a = await s.call_tool("analyze_site", {"project": "시험", "site_area": 300, "zone": "제2종일반주거지역", "road_side": "남", "road_width": 6})
                 self.assertFalse(a.isError, a.content)
                 b = json.loads((await s.call_tool("propose_mass", {"project": "시험", "designs": [{"name": "계단안", "floors": [{}, {"d": .7, "dv": 1}], "num_floors": 3, "tone": "우드"}]})).content[0].text)
                 self.assertEqual((b[0]["안"], b[0]["층수"]), ("계단안", 3))
                 for t in ("make_drawings", "make_model"):
                     self.assertFalse((await s.call_tool(t, {"project": "시험"})).isError)
+                c = json.loads((await s.call_tool("estimate_cost", {"project": "시험", "unit_py": 850})).content[0].text)
+                self.assertTrue(pathlib.Path(c["엑셀"]).is_file())
+                self.assertTrue((await s.call_tool("estimate_cost", {"project": "시험", "design": 9})).isError)
                 self.assertTrue((await s.call_tool("make_model", {"project": "없음"})).isError)
         anyio.run(go)
         self.assertTrue((pathlib.Path(self.t.name)/"시험"/"도면"/"1안_캐드.dxf").is_file())

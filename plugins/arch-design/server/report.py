@@ -1,6 +1,6 @@
 """A4 세로 출력용 보고서. 바탕은 연하게, 글자는 진하게, 쪽마다 꽉 채운다."""
 import base64, html, pathlib, shutil, subprocess, os, glob
-import core, drawings, law
+import core, cost, drawings, law
 
 AST = pathlib.Path(__file__).parent/"assets"
 h = lambda x: html.escape(str(x))
@@ -14,7 +14,8 @@ h1{font-size:25pt;line-height:1.25;font-weight:800}h2{font-size:16pt;font-weight
 table{width:100%;border-collapse:collapse;font-size:9.8pt;line-height:1.4}th{background:#e3ecf4;font-weight:800;text-align:left}th,td{border:1px solid #9aa5af;padding:1.5mm 2mm;vertical-align:middle}.n{text-align:right;font-variant-numeric:tabular-nums}.c{text-align:center}
 .ok{background:#ecf5e4}.warn{background:#fdf3d8}.bad{background:#fbe3dc;color:#8f1f14;font-weight:800}
 figure{display:flex;flex-direction:column;min-height:0;min-width:0}figure img{flex:1;min-height:0;width:100%;object-fit:cover}figure svg{flex:1;min-height:0;width:100%;height:100%;border:1px solid #c5ccd2}.c3 img,.c3 svg{aspect-ratio:1.6;height:auto;flex:none}figcaption{font-size:9.5pt;padding-top:1mm}
-.f{flex:1;min-height:0}.g{display:grid;gap:4mm;min-height:0}.grow{flex:1;min-height:0;display:grid}.grow>table{height:100%}.s{font-size:9pt}"""
+.f{flex:1;min-height:0}.g{display:grid;gap:4mm;min-height:0}.grow{flex:1;min-height:0;display:grid}.grow>table{height:100%}.s{font-size:9pt}
+.cost{flex:1;min-height:0;display:flex;flex-direction:column;gap:2mm}.cost table{font-size:9.2pt;line-height:1.3}.cost th,.cost td{padding:.9mm 2mm}.cost h3{font-size:11pt;line-height:1.3}.cost .lead{font-size:10.8pt;padding:2.2mm 4mm}.cost .s{font-size:8.5pt;line-height:1.4}.sum td{background:#ecf5e4;font-weight:800}"""
 cls = lambda v: "ok" if v == "적합" else "bad" if v in ("부적합", "부족") else "warn" if "확인" in v else ""
 ASK = {"건폐율": "한도 {L[bcr]:g}%를 해당 시·군 조례 원문에서 확인 (계획 {계획})", "용적률": "한도 {L[far]:g}%를 해당 시·군 조례 원문에서 확인 (계획 {계획})",
        "조경": "조례가 정한 조경 면적 비율을 확인해 배치에 반영", "직통계단": "층별 거실 면적에 따라 계단을 2개소 두어야 하는지 확인 (계획 {계획})",
@@ -47,6 +48,24 @@ def to_pdf(src, out):
         return None
     subprocess.run([exe, "--headless", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000", f"--print-to-pdf={out}", pathlib.Path(src).as_uri()], check=True, capture_output=True, timeout=120)
     return out
+
+
+def cost_page(blds, fi, opt, no):
+    E = [cost.estimate(b, opt) for b in blds]; e = E[fi]; t = e["total"]; n0 = lambda v: f"{v:,.0f}"
+    bars, x = "", 0
+    for k, q, c in (("공사비", e["rows"][:2], "#a9c8e2"), ("설계·감리 등", e["rows"][2:5], "#cfe0b8"), ("예비비·세금", e["rows"][5:], "#f0d48c")):
+        v = sum(r[1][1] for r in q)/t[1]; w = v*1860
+        bars += f"<rect x='{x:.1f}' y='0' width='{w:.1f}' height='78' fill='{c}'/><text x='{x+w/2:.1f}' y='33' text-anchor='middle' font-size='23' font-weight='800'>{k}</text><text x='{x+w/2:.1f}' y='64' text-anchor='middle' font-size='24'>{v*100:.1f}%</text>"
+        x += w
+    lead = f"기준안의 총건축비는 <b>약 {cost.won(t[1])}</b>입니다." + (f" 단가와 비율에 따라 {cost.won(t[0])}에서 {cost.won(t[2])}까지 달라질 수 있습니다." if t[0] != t[2] else "") + f" 연면적 기준 평당 {n0(t[1]/(e['gfa']/core.PY))}만원이며, 토지비와 금융비는 들어 있지 않습니다."
+    sc = (.8, .9, 1, 1.1, 1.2)
+    cmp = [[b["name"]+(" (기준안)" if i == fi else ""), sqm(b["gfa"])]+[cost.won(v) for v in E[i]["total"]]+[n0(E[i]["total"][1]/(b["gfa"]/core.PY))] for i, b in enumerate(blds)]
+    return (f"<div class=cost><h2>{no}. 건축비</h2><div class=lead>{lead}</div><svg viewBox='0 0 1860 78' style='width:100%;flex:none;font-family:Hahmlet' fill='#14212e' role=img aria-label='총건축비 구성'>{bars}</svg>"
+            + "<h3>공사 면적과 평당 단가 (부가세 별도)</h3>" + tbl([[x["용도"], f"{x['면적']:,.1f}㎡"]+[n0(p) for p in x["단가"]]+[x["근거"]] for x in e["lines"]], ["용도", "공사 면적", *cost.LV, "근거(단위: 만원/평)"], [21, 12, 8, 8, 8, 43], (1, 2, 3, 4))
+            + "<h3>항목별 금액 (만원)</h3><div class=grow>" + tbl([[k]+[n0(x) if x or k[:2] != "철거" else "미반영" for x in v]+[w] for k, v, w in e["rows"]]+[["총건축비"]+[n0(x) for x in t]+["토지비, 금융비, 지하층, 가구·인테리어 제외"]], ["항목", *cost.LV, "계산 근거"], [23, 13, 13, 13, 38], (1, 2, 3)).replace("<tr><td class=' '>총건축비", "<tr class=sum><td>총건축비") + "</div>"
+            + "<h3>설계안별 총건축비</h3>" + tbl(cmp, ["설계안", "연면적", *cost.LV, "평당(만원)"], [27, 24, 13, 12, 12, 12], (2, 3, 4, 5))
+            + "<h3>평당 공사비가 바뀔 때 기준안의 총건축비</h3>" + tbl([["총건축비"]+[cost.won(cost.estimate(blds[fi], opt, s)["total"][1]) for s in sc]], ["단가 변화"]+["기준" if s == 1 else f"{(s-1)*100:+.0f}%" for s in sc], [20]+[16]*5, range(1, 6))
+            + "<div class=s>" + " ".join(h(x) for x in e["notes"]) + " 사업 초기 예산을 가늠하는 금액이므로, 계약 전에 시공사 두세 곳의 내역 견적으로 확인해야 합니다." + "</div></div>")
 
 
 def build(proj, blds, scenes, fi, rd, out):
@@ -110,11 +129,13 @@ def build(proj, blds, scenes, fi, rd, out):
     if any(x for x, _ in v):
         P.append("<h2>6. 실사 렌더링</h2>" + "".join(img(*x) for x in v if x[0]) + "<div class=s>렌더링은 계획안의 치수를 그대로 쓴 3D 모델을 빛 추적 방식으로 그린 것입니다. 재료의 색과 나무, 주변 건물의 창은 분위기를 보기 위한 표현입니다."
                  + ("" if scenes[fi]["real_context"] else " 주변 건물은 가상 배경입니다.") + "</div>")
+    rn = any(x for x, _ in v)
+    P.append(cost_page(blds, fi, proj.get("cost"), 7 if rn else 6))
     todo = [[c["항목"], c["판정"], ASK.get(c["항목"], c["비고"]).format(L=L, 계획=c["계획"])] for c in bad+ask]
     todo += [["자료", "확인 필요", x] for x in proj.get("notes", []) + s["안내"]]
     todo += [["지구단위계획", "확인 필요", "토지이음(eum.go.kr)에서 지구단위계획, 높이·용도 제한, 정비구역 여부 확인"], ["측량·지반", "확인 필요", "경계복원측량, 현황측량, 지반조사로 실제 경계와 높낮이 확인"],
              ["소방·장애인 편의", "확인 필요", "용도와 면적이 확정되면 소방시설, 장애인 편의시설, 에너지 기준 검토"]]
-    P.append("<h2>"+str(7 if any(x for x, _ in v) else 6)+". 확인할 사항</h2><div class=lead>이 검토서는 사업 초기 판단을 돕는 기획 자료입니다. 인허가 도서가 아니며, 건축사의 설계와 허가권자의 확인을 거쳐야 합니다.</div><div class=grow>" + tbl(todo, ["항목", "상태", "내용"], [20, 14, 66], mark=1)
+    P.append("<h2>"+str(8 if rn else 7)+". 확인할 사항</h2><div class=lead>이 검토서는 사업 초기 판단을 돕는 기획 자료입니다. 인허가 도서가 아니며, 건축사의 설계와 허가권자의 확인을 거쳐야 합니다.</div><div class=grow>" + tbl(todo, ["항목", "상태", "내용"], [20, 14, 66], mark=1)
              + "</div><h3>계산에 쓴 기준</h3>" + tbl([["건폐율·용적률", L["basis"]], ["정북 일조", "건축법 시행령 제86조: 높이 10m 이하 1.5m, 10m를 넘는 부분은 높이의 1/2"],
              ["주차", "주차장법 시행령 별표 1의 국가 기준. 해당 시·군 조례가 우선"], ["경계선 이격", f"{max(B.get('setback', 1), .5):g}m (설정값)"],
              ["반영하지 않은 것", "지하층, 옥탑, 승강기 기계실, 조경 면적 산정, 가로구역별 높이, 공개공지"]], w=[20, 80]))
