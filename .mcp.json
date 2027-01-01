@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "arch-design": {
+      "command": "uv",
+      "args": ["run", "--no-project", "--script", "plugins/arch-design/server/studio.py"]
+    }
+  }
+}

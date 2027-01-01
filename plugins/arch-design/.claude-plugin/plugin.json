@@ -1,0 +1,11 @@
+{
+  "name": "arch-design",
+  "version": "1.0.0",
+  "description": "주소와 조건을 넣으면 대지 분석, 법규 검토, 매스 설계안 3개, 평면·입면·단면도(캐드 포함), 3D 모델, 실사·조감 렌더링, A4 검토서까지 만드는 건축 기획설계 도구(MCP).",
+  "mcpServers": {
+    "arch-design": {
+      "command": "uv",
+      "args": ["run", "--no-project", "--script", "${CLAUDE_PLUGIN_ROOT}/server/studio.py"]
+    }
+  }
+}
