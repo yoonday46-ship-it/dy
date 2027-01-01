@@ -1,0 +1,312 @@
+{
+  "title": "전기차 시장 조사",
+  "subtitle": "세계와 한국의 전기차 판매, 업체, 배터리 가격",
+  "date": "2027년 1월 1일",
+  "summary": [
+    "2025년 세계 전기차 판매는 2,000만 대를 넘어 새 차 4대 중 1대가 전기차였다. [1]",
+    "한국은 2025년에 약 22만 대가 새로 등록됐고, 새 차에서 차지하는 비중이 처음으로 두 자릿수(약 13%)가 됐다. [4][5]",
+    "배터리팩 평균 가격은 1kWh당 108달러까지 내려갔고, 전기차용은 99달러로 더 낮다. [7]"
+  ],
+  "questions": [
+    {
+      "q": "세계 시장은 얼마나 크고, 얼마나 늘고 있나?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "2025년 판매는 약 20% 늘어 2,000만 대를 넘었다. [1]"
+        },
+        {
+          "type": "text",
+          "text": "국제에너지기구(IEA)는 2026년 판매를 2,300만 대, 전체 판매의 28%로 내다봤고, 이후 전망을 29%로 올렸다. [1][3]"
+        },
+        {
+          "type": "chart",
+          "kind": "bar",
+          "title": "세계 전기차 판매(약)",
+          "unit": "만 대",
+          "rows": [
+            [
+              "2025",
+              2000
+            ],
+            [
+              "2026 예상",
+              2300
+            ]
+          ],
+          "source": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "q": "누가 시장을 이끌고 있나?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "2025년 세계 판매의 60%를 중국 업체가 차지했다. 유럽과 북미 업체는 각각 약 15%였다. [1]"
+        },
+        {
+          "type": "text",
+          "text": "이 비율은 차를 만든 회사의 국적 기준이며, 팔린 지역 기준이 아니다."
+        },
+        {
+          "type": "chart",
+          "kind": "bar",
+          "title": "업체 국적별 세계 판매 비중, 2025",
+          "unit": "%",
+          "rows": [
+            [
+              "중국 업체",
+              60
+            ],
+            [
+              "유럽 업체",
+              15
+            ],
+            [
+              "북미 업체",
+              15
+            ]
+          ],
+          "source": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "q": "한국 시장은 어떤가?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "2025년 신규 등록은 220,177대로 전년보다 50.1% 늘었다. 2년 연속 감소를 끝낸 기록이다. [4]"
+        },
+        {
+          "type": "text",
+          "text": "수입 전기차 비중은 2022년 25%에서 2025년 42.8%로 커졌다. [4]"
+        },
+        {
+          "type": "chart",
+          "kind": "bar",
+          "title": "국내 전기차 국산·수입 비중, 2025",
+          "unit": "%",
+          "rows": [
+            [
+              "국산",
+              57.2
+            ],
+            [
+              "수입",
+              42.8
+            ]
+          ],
+          "source": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "q": "배터리 가격은 얼마나 내려갔나?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "2025년 배터리팩 평균 가격은 1년 전보다 8% 내렸다. 리튬인산철(LFP)이 삼원계(NMC)보다 훨씬 싸다. [7][8]"
+        },
+        {
+          "type": "text",
+          "text": "고정형 저장장치(ESS)용은 70달러로 가장 낮아졌다. 에너지 저장 사업에도 중요한 변화다. [8]"
+        },
+        {
+          "type": "chart",
+          "kind": "bar",
+          "title": "배터리팩 1kWh당 가격, 2025",
+          "unit": "달러",
+          "rows": [
+            [
+              "NMC",
+              128
+            ],
+            [
+              "전체 평균",
+              108
+            ],
+            [
+              "전기차용",
+              99
+            ],
+            [
+              "LFP",
+              81
+            ],
+            [
+              "ESS용",
+              70
+            ]
+          ],
+          "source": [
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "q": "앞으로의 위험은 무엇인가?",
+      "blocks": [
+        {
+          "type": "text",
+          "text": "각국 정책에 따라 판매가 크게 흔들린다. 중국과 미국의 정책 변화 뒤 2026년 1분기 세계 판매는 1년 전보다 8% 줄었다. [1]"
+        },
+        {
+          "type": "table",
+          "title": "지켜볼 변수",
+          "head": [
+            "변수",
+            "확인된 내용"
+          ],
+          "rows": [
+            [
+              "미국 지원",
+              "세액공제가 끝나 2026년에는 연방 구매 지원이 거의 없을 전망"
+            ],
+            [
+              "국내 반등",
+              "자동차 업계 단체는 대중화보다 특정 모델의 인기와 정책 지원의 결과로 평가"
+            ]
+          ],
+          "source": [
+            4,
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "claim": "2025년 세계 전기차 판매는 2,000만 대를 넘었다",
+      "result": "차이 있음",
+      "note": "전기차 전망 보고서는 2,000만 대 초과, 세계 에너지 리뷰는 2,100만 대",
+      "source": [
+        1,
+        2
+      ]
+    },
+    {
+      "claim": "2025년 국내 전기차 신규 등록은 약 22만 대다",
+      "result": "확인",
+      "note": "업계 단체 220,177대, 국토교통부 22만 1천 대",
+      "source": [
+        4,
+        5
+      ]
+    },
+    {
+      "claim": "2025년 배터리팩 평균 가격은 1kWh당 108달러다",
+      "result": "확인",
+      "note": "원 발표와 전문 매체가 일치",
+      "source": [
+        7,
+        9
+      ]
+    },
+    {
+      "claim": "2025년 세계 전기차의 60%를 중국 업체가 팔았다",
+      "result": "단일 출처",
+      "note": "다른 기관 자료는 찾지 못함",
+      "source": [
+        1
+      ]
+    }
+  ],
+  "unverified": [
+    "이 예시는 검색 결과의 발췌문으로 만들었고 원문을 열지 못했다. 실제 업무에 쓰기 전에 원문 확인이 필요하다.",
+    "유럽과 미국 지역별 2025년 판매 대수"
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "title": "Global EV Outlook 2026, Executive summary",
+      "publisher": "국제에너지기구(IEA)",
+      "date": "2026년",
+      "url": "https://www.iea.org/reports/global-ev-outlook-2026/executive-summary",
+      "kind": "1차",
+      "opened": false
+    },
+    {
+      "id": 2,
+      "title": "Global Energy Review 2026, Electric vehicles",
+      "publisher": "국제에너지기구(IEA)",
+      "date": "2026년",
+      "url": "https://www.iea.org/reports/global-energy-review-2026/technology-electric-vehicles",
+      "kind": "1차",
+      "opened": false
+    },
+    {
+      "id": 3,
+      "title": "Electric car markets in a time of uncertainty",
+      "publisher": "국제에너지기구(IEA)",
+      "date": "2026년",
+      "url": "https://www.iea.org/reports/electric-car-markets-in-a-time-of-uncertainty/executive-summary",
+      "kind": "1차",
+      "opened": false
+    },
+    {
+      "id": 4,
+      "title": "2025년 국내 전기차 시장 결산(KAMA 발표 보도)",
+      "publisher": "한국경제",
+      "date": "2026년 1월 20일",
+      "url": "https://www.hankyung.com/article/202601201164P",
+      "kind": "2차",
+      "opened": false
+    },
+    {
+      "id": 5,
+      "title": "자동차 등록 현황(국토교통부 발표 보도)",
+      "publisher": "세계일보",
+      "date": "2026년 1월 29일",
+      "url": "https://www.segye.com/newsView/20260129517256",
+      "kind": "2차",
+      "opened": false
+    },
+    {
+      "id": 6,
+      "title": "IEA Global EV Outlook: US sales drop",
+      "publisher": "Rest of World",
+      "date": "2026년",
+      "url": "https://restofworld.org/2026/iea-global-ev-outlook-us-sales-drop/",
+      "kind": "2차",
+      "opened": false
+    },
+    {
+      "id": 7,
+      "title": "Lithium-ion battery pack prices fall to $108/kWh",
+      "publisher": "BloombergNEF",
+      "date": "2025년 12월 9일",
+      "url": "https://about.bnef.com/insights/clean-transport/lithium-ion-battery-pack-prices-fall-to-108-per-kilowatt-hour",
+      "kind": "1차",
+      "opened": false
+    },
+    {
+      "id": 8,
+      "title": "BNEF battery price survey",
+      "publisher": "DieselNet",
+      "date": "2025년 12월",
+      "url": "https://dieselnet.com/news/2025/12batteries.php",
+      "kind": "2차",
+      "opened": false
+    },
+    {
+      "id": 9,
+      "title": "Li-ion battery pack prices fell 8%",
+      "publisher": "Energy-Storage.news",
+      "date": "2025년 12월",
+      "url": "https://www.energy-storage.news/li-ion-battery-pack-prices-fell-8-since-last-year-despite-metals-prices-rising-bloombergnef-says/",
+      "kind": "2차",
+      "opened": false
+    }
+  ]
+}
