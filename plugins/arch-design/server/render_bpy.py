@@ -211,5 +211,6 @@ for job in [a for a in sys.argv[3:] if "=" in a]:
     sc.view_settings.exposure = .7 if dusk else .1
     sc.render.resolution_x, sc.render.resolution_y, C.samples = (1600, 1000, 72) if q == "final" else (960, 600, 32)
     C.adaptive_threshold = .03 if q == "final" else .05
+    C.max_bounces = 4 if dusk else 6; C.time_limit = 150 if q == "final" else 40
     sc.render.filepath = str(OUT/f"{name}.jpg"); bpy.ops.render.render(write_still=True)
     print(f"RENDER {name} {time.time()-t:.0f}s", flush=True)

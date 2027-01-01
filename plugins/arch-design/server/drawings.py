@@ -149,9 +149,9 @@ def plan(b, f, wmm=180, hmm=120):
             s.poly(dk, "#f4ead9", "#5d6b78", .2)
             for g in getattr(dk, "geoms", [dk]):
                 if g.area > 4:
-                    c = polylabel(g, .2)
-                    if c.distance(g.exterior) > .75:
-                        late.append((c.x, c.y, f"테라스 {g.area:.0f}㎡", 2.3, 90 if g.bounds[2]-g.bounds[0] < 14*s.k else 0))
+                    q = core.max_rect(g)               # 가장 넓은 부분 한가운데에 적는다
+                    if q and min(q[2]-q[0], q[3]-q[1]) > 1.1:
+                        late.append(((q[0]+q[2])/2, (q[1]+q[3])/2, f"테라스 {g.area:.0f}㎡", 2.3, 90 if q[2]-q[0] < 14*s.k else 0))
     p = f["enc"]
     s.poly(p, "#fff", "none")
     cb = box(*b["core"]["rect"])
@@ -177,7 +177,8 @@ def plan(b, f, wmm=180, hmm=120):
         s.text(x, y, t, mm, rot=rot)
     u0, v0, u1, v1 = p.bounds
     o = 3 if ground else 5
-    s.dim((u0, v1), (u1, v1), o); s.dim((u0, v0), (u0, v1), o)
+    bb = b["floors"][f["no"]-2]["poly"].bounds if f["no"] > 1 else p.bounds   # 아래층 테라스 바깥으로 치수선을 뺀다
+    s.dim((u0, v1), (u1, v1), o+max(0, bb[3]-v1)/s.k); s.dim((u0, v0), (u0, v1), o+max(0, u0-bb[0])/s.k)
     if ground:
         x0, y0, x1, y1 = S["poly"].bounds
         for a, q in core.edges(S["poly"]):

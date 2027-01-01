@@ -13,9 +13,12 @@ h1{font-size:25pt;line-height:1.25;font-weight:800}h2{font-size:16pt;font-weight
 .lead{background:#eef4f9;padding:3mm 4.5mm;font-size:11.5pt}b{font-weight:800}
 table{width:100%;border-collapse:collapse;font-size:9.8pt;line-height:1.4}th{background:#e3ecf4;font-weight:800;text-align:left}th,td{border:1px solid #9aa5af;padding:1.5mm 2mm;vertical-align:middle}.n{text-align:right;font-variant-numeric:tabular-nums}.c{text-align:center}
 .ok{background:#ecf5e4}.warn{background:#fdf3d8}.bad{background:#fbe3dc;color:#8f1f14;font-weight:800}
-figure{display:flex;flex-direction:column;min-height:0;min-width:0}figure img{flex:1;min-height:0;width:100%;object-fit:cover}figure svg{flex:1;min-height:0;width:100%;height:100%;border:1px solid #c5ccd2}figcaption{font-size:9.5pt;padding-top:1mm}
+figure{display:flex;flex-direction:column;min-height:0;min-width:0}figure img{flex:1;min-height:0;width:100%;object-fit:cover}figure svg{flex:1;min-height:0;width:100%;height:100%;border:1px solid #c5ccd2}.c3 img,.c3 svg{aspect-ratio:1.6;height:auto;flex:none}figcaption{font-size:9.5pt;padding-top:1mm}
 .f{flex:1;min-height:0}.g{display:grid;gap:4mm;min-height:0}.grow{flex:1;min-height:0;display:grid}.grow>table{height:100%}.s{font-size:9pt}"""
 cls = lambda v: "ok" if v == "적합" else "bad" if v in ("부적합", "부족") else "warn" if "확인" in v else ""
+ASK = {"건폐율": "한도 {L[bcr]:g}%를 해당 시·군 조례 원문에서 확인 (계획 {계획})", "용적률": "한도 {L[far]:g}%를 해당 시·군 조례 원문에서 확인 (계획 {계획})",
+       "조경": "조례가 정한 조경 면적 비율을 확인해 배치에 반영", "직통계단": "층별 거실 면적에 따라 계단을 2개소 두어야 하는지 확인 (계획 {계획})",
+       "도로": "도로 너비와 접한 길이를 현황측량으로 확인 (계획 {계획})", "채광 이격": "창이 있는 벽면의 채광 이격 거리를 따로 검토"}
 sqm = lambda a: f"{a:,.1f}㎡ ({a/core.PY:,.0f}평)"
 
 
@@ -85,10 +88,10 @@ def build(proj, blds, scenes, fi, rd, out):
         keys.remove("세대수")
     pic = lambda i: img(first(f"{i}_aerial_draft", f"{i}_aerial_final"), "") or f"<figure class=f>{drawings.elevation(blds[i], '정면도', 90, 62)}</figure>"
     pic2 = lambda i: img(first(f"{i}_street_draft", f"{i}_street_final"), "") or f"<figure class=f>{drawings.elevation(blds[i], '우측면도', 90, 62)}</figure>"
-    grid = "".join(f"<div class=g style='grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr)'><div style='grid-column:1/-1'><h3>{h(x['name'])}{' (기준안)' if i == fi else ''}</h3>{h(x['concept'])}</div>{pic2(i)}{pic(i)}</div>" for i, x in enumerate(blds))
-    P.append(f"<h2>3. 설계안 비교</h2><div class='g f' style='grid-template-rows:repeat({n},minmax(0,1fr))'>{grid}</div>"
+    grid = "".join(f"<div class=g style='grid-template-rows:25mm auto auto;gap:2mm'><div><h3>{h(x['name'])}{' (기준안)' if i == fi else ''}</h3><div class=s>{h(x['concept'])}</div></div>{pic2(i)}{pic(i)}</div>" for i, x in enumerate(blds))
+    P.append(f"<h2>3. 설계안 비교</h2><div class='g c3' style='grid-template-columns:repeat({n},minmax(0,1fr))'>{grid}</div><div class=grow>"
              + tbl([[k.replace("_", "(")+(")" if "_" in k else "") if k not in ("주차_계획", "주차_법정") else k.replace("_", " ")+"(대)"]+[nb(x[k]) for x in sm] for k in keys]
-                   + [["저촉·부족"]+[", ".join(c["항목"] for c in x["법규"] if c["판정"] in ("부적합", "부족")) or "없음" for x in sm]], ["비교 항목"]+[x["name"] for x in blds], num=range(1, n+1)))
+                   + [["저촉·부족"]+[", ".join(c["항목"] for c in x["법규"] if c["판정"] in ("부적합", "부족")) or "없음" for x in sm]], ["비교 항목"]+[x["name"] for x in blds], num=range(1, n+1)) + "</div>")
     # 같은 모양이 이어지는 층은 묶는다
     grp = []
     for f in b["floors"]:
@@ -107,7 +110,7 @@ def build(proj, blds, scenes, fi, rd, out):
     if any(x for x, _ in v):
         P.append("<h2>6. 실사 렌더링</h2>" + "".join(img(*x) for x in v if x[0]) + "<div class=s>렌더링은 계획안의 치수를 그대로 쓴 3D 모델을 빛 추적 방식으로 그린 것입니다. 재료의 색과 나무, 주변 건물의 창은 분위기를 보기 위한 표현입니다."
                  + ("" if scenes[fi]["real_context"] else " 주변 건물은 가상 배경입니다.") + "</div>")
-    todo = [[c["항목"], c["판정"], c["비고"] + (f" ({c['계획']})" if c["판정"] != "적합" else "")] for c in bad+ask]
+    todo = [[c["항목"], c["판정"], ASK.get(c["항목"], c["비고"]).format(L=L, 계획=c["계획"])] for c in bad+ask]
     todo += [["자료", "확인 필요", x] for x in proj.get("notes", []) + s["안내"]]
     todo += [["지구단위계획", "확인 필요", "토지이음(eum.go.kr)에서 지구단위계획, 높이·용도 제한, 정비구역 여부 확인"], ["측량·지반", "확인 필요", "경계복원측량, 현황측량, 지반조사로 실제 경계와 높낮이 확인"],
              ["소방·장애인 편의", "확인 필요", "용도와 면적이 확정되면 소방시설, 장애인 편의시설, 에너지 기준 검토"]]
@@ -117,6 +120,7 @@ def build(proj, blds, scenes, fi, rd, out):
              ["반영하지 않은 것", "지하층, 옥탑, 승강기 기계실, 조경 면적 산정, 가로구역별 높이, 공개공지"]], w=[20, 80]))
     N = len(P)
     doc = f"<!DOCTYPE html><html lang=ko><meta charset=utf-8><title>{h(proj['name'])}</title><style>{CSS}</style>" + "".join(f"<section class=p>{x}<footer><span>기획 검토용 자료입니다. 인허가와 계약 전 건축사 확인이 필요합니다.</span><span>{i} / {N}</span></footer></section>" for i, x in enumerate(P, 1))
+    doc = doc.replace("㎡", "m²")       # 함렛에 ㎡ 글자가 없어 m²로 찍는다
     t = pathlib.Path(out).with_suffix(".html"); t.write_text(doc, "utf-8")
     pdf = to_pdf(t, out)
     return (pdf, t)
