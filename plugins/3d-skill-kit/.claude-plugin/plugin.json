@@ -1,0 +1,5 @@
+{
+  "name": "3d-skill-kit",
+  "version": "1.0.0",
+  "description": "공개된 3D 스킬 6종(이미지→3D 모델, 블렌더 제어, 3D 웹사이트, WebGL 효과, Three.js, 스크롤 월드)을 한국어 요청 하나로 골라 쓰는 모음."
+}
