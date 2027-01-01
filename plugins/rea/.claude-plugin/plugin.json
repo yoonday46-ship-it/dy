@@ -1,0 +1,15 @@
+{
+  "name": "rea",
+  "version": "7.2.0",
+  "description": "앱·웹사이트·프로그램이 어떻게 작동하는지 근거와 함께 분석하는 REA(Reverse Engineer Anything). 직접 소유했거나 허락받은 대상에만 사용.",
+  "author": { "name": "morluto", "url": "https://github.com/morluto" },
+  "homepage": "https://rea.tools/",
+  "repository": "https://github.com/morluto/rea",
+  "license": "MIT",
+  "mcpServers": {
+    "rea": {
+      "command": "npx",
+      "args": ["-y", "rea-agents@7.2.0", "mcp"]
+    }
+  }
+}
