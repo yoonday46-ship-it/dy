@@ -1,0 +1,138 @@
+{
+ "type": "flowchart",
+ "lang": "ko",
+ "title": "마케팅 제안 업무 흐름",
+ "subtitle": "첫 상담부터 결과 보고까지, 각 단계에서 나오는 결과물을 한 장에 정리했습니다",
+ "eyebrow": "",
+ "legend": false,
+ "budget": "off",
+ "nodes": [
+  {
+   "id": "ask",
+   "label": "상담 요청",
+   "sub": "요구 사항 정리",
+   "icon": "chat",
+   "row": 0,
+   "col": 0
+  },
+  {
+   "id": "plan",
+   "label": "제안서 작성",
+   "sub": "목표·예산·일정",
+   "icon": "document",
+   "row": 0,
+   "col": 1,
+   "focal": true
+  },
+  {
+   "id": "draft",
+   "label": "시안 제작",
+   "sub": "인쇄물·영상",
+   "icon": "star",
+   "row": 0,
+   "col": 2
+  },
+  {
+   "id": "review",
+   "row": 1,
+   "col": 2,
+   "label": "시안 설명",
+   "sub": "고객 의견 확인",
+   "icon": "people"
+  },
+  {
+   "id": "ok",
+   "label": "고객 승인",
+   "shape": "decision",
+   "row": 1,
+   "col": 1
+  },
+  {
+   "id": "sign",
+   "label": "계약 체결",
+   "sub": "계약서 2부",
+   "icon": "check",
+   "row": 1,
+   "col": 0
+  },
+  {
+   "id": "print",
+   "label": "출력물 제작",
+   "sub": "오타 최종 확인",
+   "icon": "card",
+   "row": 2,
+   "col": 0
+  },
+  {
+   "id": "run",
+   "label": "광고 집행",
+   "sub": "온라인·현장",
+   "icon": "flag",
+   "row": 2,
+   "col": 1
+  },
+  {
+   "id": "rep",
+   "label": "결과 보고",
+   "sub": "성과 수치 정리",
+   "icon": "mail",
+   "row": 2,
+   "col": 2
+  }
+ ],
+ "edges": [
+  [
+   "ask",
+   "plan",
+   "",
+   "primary"
+  ],
+  [
+   "plan",
+   "draft",
+   "",
+   "primary"
+  ],
+  [
+   "draft",
+   "review",
+   "",
+   "primary"
+  ],
+  [
+   "review",
+   "ok",
+   "",
+   "primary"
+  ],
+  [
+   "ok",
+   "plan",
+   "수정"
+  ],
+  [
+   "ok",
+   "sign",
+   "승인",
+   "primary"
+  ],
+  [
+   "sign",
+   "print",
+   "",
+   "primary"
+  ],
+  [
+   "print",
+   "run",
+   "",
+   "primary"
+  ],
+  [
+   "run",
+   "rep",
+   "",
+   "primary"
+  ]
+ ]
+}

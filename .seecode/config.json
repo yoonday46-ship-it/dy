@@ -1,0 +1,40 @@
+{
+  "skin": "light",
+  "motion": "auto",
+  "exportFormats": [
+    "html",
+    "png"
+  ],
+  "size": "auto",
+  "scale": "auto",
+  "fps": 30,
+  "duration": "auto",
+  "outputDir": "diagrams",
+  "profile": null,
+  "watermark": false,
+  "fonts": "google",
+  "brand": {
+    "paper": "#fffdf8",
+    "ink": "#111827",
+    "accent": "#c2410c",
+    "link": "#1d4ed8",
+    "fonts": {
+      "sans": {
+        "family": "Noto Sans KR",
+        "source": "google"
+      },
+      "serif": {
+        "family": "Noto Sans KR",
+        "source": "google"
+      },
+      "mono": {
+        "family": "Noto Sans KR",
+        "source": "google"
+      },
+      "href": [
+        "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap"
+      ]
+    },
+    "muted": "#374151"
+  }
+}
