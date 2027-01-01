@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" /><title>디와이119 아이소메트릭</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Hahmlet"; src: url("assets/fonts/Hahmlet-Variable.woff2") format("woff2"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Hahmlet"; color: #14264a; word-break: keep-all; }
+h1 { font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+.name { font-weight: 800; white-space: nowrap; }
+#root { background: #edf6fb; }
+#world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; } #world > * { position: absolute; } #ground { left: 0; top: 0; }
+#veil { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; z-index: 4; background: linear-gradient(#edf6fb 74%, rgba(237,246,251,0)); }
+.txt { position: absolute; left: 120px; top: 320px; width: 768px; z-index: 5; }
+.txt h1 { font-size: 112px; } .txt .name { font-size: 48px; line-height: 1.3; margin-bottom: 12px; }
+.txt .co { font-size: 96px; } .co small { font-size: 44px; margin-left: 18px; letter-spacing: 0; }
+.tel { margin-top: 30px; } .tel .num { font-size: 88px; line-height: 1.15; font-weight: 800; white-space: nowrap; }
+#t1 .name, #t5 .name { color: #1f6aa8; } #t2 .name { color: #3f7a1f; } #t3 .name { color: #1f6aa8; } #t4 .name { color: #a35e0c; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+  <div id="world">
+<svg id="ground" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true" style="overflow:visible"><path d="M540,-100L-1954.2,1340M540,-100L3034.2,1340M617.9,-55L-1876.2,1385M462.1,-55L2956.2,1385M695.9,-10L-1798.3,1430M384.1,-10L2878.3,1430M773.8,35L-1720.3,1475M306.2,35L2800.3,1475M851.8,80L-1642.4,1520M228.2,80L2722.4,1520M929.7,125L-1564.4,1565M150.3,125L2644.4,1565M1007.7,170L-1486.5,1610M72.3,170L2566.5,1610M1085.6,215L-1408.6,1655M-5.6,215L2488.6,1655M1163.5,260L-1330.6,1700M-83.5,260L2410.6,1700M1241.5,305L-1252.7,1745M-161.5,305L2332.7,1745M1319.4,350L-1174.7,1790M-239.4,350L2254.7,1790M1397.4,395L-1096.8,1835M-317.4,395L2176.8,1835M1475.3,440L-1018.8,1880M-395.3,440L2098.8,1880M1553.2,485L-940.9,1925M-473.2,485L2020.9,1925M1631.2,530L-863,1970M-551.2,530L1943,1970M1709.1,575L-785,2015M-629.1,575L1865,2015M1787.1,620L-707.1,2060M-707.1,620L1787.1,2060M1865,665L-629.1,2105M-785,665L1709.1,2105M1943,710L-551.2,2150M-863,710L1631.2,2150M2020.9,755L-473.2,2195M-940.9,755L1553.2,2195M2098.8,800L-395.3,2240M-1018.8,800L1475.3,2240M2176.8,845L-317.4,2285M-1096.8,845L1397.4,2285M2254.7,890L-239.4,2330M-1174.7,890L1319.4,2330M2332.7,935L-161.5,2375M-1252.7,935L1241.5,2375M2410.6,980L-83.5,2420M-1330.6,980L1163.5,2420M2488.6,1025L-5.6,2465M-1408.6,1025L1085.6,2465M2566.5,1070L72.3,2510M-1486.5,1070L1007.7,2510M2644.4,1115L150.3,2555M-1564.4,1115L929.7,2555M2722.4,1160L228.2,2600M-1642.4,1160L851.8,2600M2800.3,1205L306.2,2645M-1720.3,1205L773.8,2645M2878.3,1250L384.1,2690M-1798.3,1250L695.9,2690M2956.2,1295L462.1,2735M-1876.2,1295L617.9,2735M3034.2,1340L540,2780M-1954.2,1340L540,2780" stroke="#d5e6f1" stroke-width="2"/><g fill="none" stroke-linecap="round"><path d="M255,1175.5L540,1340" stroke="#ffffff" stroke-width="40"/><path d="M825,1175.5L540,1340" stroke="#ffffff" stroke-width="40"/><path d="M255,1504.5L540,1340" stroke="#ffffff" stroke-width="40"/><path d="M825,1504.5L540,1340" stroke="#ffffff" stroke-width="40"/><path id="road1" d="M255,1175.5L540,1340" stroke="#5f9f3a" stroke-width="12" pathLength="1" stroke-dasharray="1 1"/><path id="road2" d="M825,1175.5L540,1340" stroke="#2f86c9" stroke-width="12" pathLength="1" stroke-dasharray="1 1"/><path id="road3" d="M255,1504.5L540,1340" stroke="#d98a2b" stroke-width="12" pathLength="1" stroke-dasharray="1 1"/><path id="road4" d="M825,1504.5L540,1340" stroke="#14264a" stroke-width="12" pathLength="1" stroke-dasharray="1 1"/></g><polygon points="384.1,1340 540,1430 540,1457 384.1,1367" fill="#c9dcea"/><polygon points="695.9,1340 540,1430 540,1457 695.9,1367" fill="#a5c2d8"/><polygon points="540,1250 695.9,1340 540,1430 384.1,1340" fill="#ffffff"/><g id="phone"><polygon points="622.4,1510.5 825,1627.5 825,1648.5 622.4,1531.5" fill="#b9d8ee"/><polygon points="1027.6,1510.5 825,1627.5 825,1648.5 1027.6,1531.5" fill="#93c0e0"/><polygon points="825,1393.5 1027.6,1510.5 825,1627.5 622.4,1510.5" fill="#dfeefa"/><g transform="translate(0,-26)"><polygon points="697.7,1488 853.6,1578 853.6,1594.8 697.7,1504.8" fill="#14264a"/><polygon points="952.3,1521 853.6,1578 853.6,1594.8 952.3,1537.8" fill="#0d1a35"/><polygon points="796.4,1431 952.3,1521 853.6,1578 697.7,1488" fill="#22406f"/><polygon points="804.2,1447.5 923.7,1516.5 845.8,1561.5 726.3,1492.5" fill="#eaf5fc"/><polygon points="804.2,1465.5 866.6,1501.5 851,1510.5 788.6,1474.5" fill="#2f86c9"/><polygon points="801.6,1497 864,1533 848.4,1542 786,1506" fill="#5f9f3a"/></g></g><ellipse class="tok k1" cx="0" cy="0" rx="17" ry="11" fill="#5f9f3a" stroke="#fff" stroke-width="5"/><ellipse class="tok k1" cx="0" cy="0" rx="17" ry="11" fill="#5f9f3a" stroke="#fff" stroke-width="5"/><ellipse class="tok k1" cx="0" cy="0" rx="17" ry="11" fill="#5f9f3a" stroke="#fff" stroke-width="5"/><ellipse class="tok k2" cx="0" cy="0" rx="17" ry="11" fill="#2f86c9" stroke="#fff" stroke-width="5"/><ellipse class="tok k2" cx="0" cy="0" rx="17" ry="11" fill="#2f86c9" stroke="#fff" stroke-width="5"/><ellipse class="tok k2" cx="0" cy="0" rx="17" ry="11" fill="#2f86c9" stroke="#fff" stroke-width="5"/><ellipse class="tok k3" cx="0" cy="0" rx="17" ry="11" fill="#d98a2b" stroke="#fff" stroke-width="5"/><ellipse class="tok k3" cx="0" cy="0" rx="17" ry="11" fill="#d98a2b" stroke="#fff" stroke-width="5"/><ellipse class="tok k3" cx="0" cy="0" rx="17" ry="11" fill="#d98a2b" stroke="#fff" stroke-width="5"/><ellipse class="tok k4" cx="0" cy="0" rx="17" ry="11" fill="#14264a" stroke="#fff" stroke-width="5"/><ellipse class="tok k4" cx="0" cy="0" rx="17" ry="11" fill="#14264a" stroke="#fff" stroke-width="5"/><ellipse class="tok k4" cx="0" cy="0" rx="17" ry="11" fill="#14264a" stroke="#fff" stroke-width="5"/></svg>
+<img id="logo" src="assets/logo.png" alt="디와이119 로고" style="left:478px;top:1255px;width:124px" />
+<img id="o1" class="o" src="assets/facility.png" alt="" style="left:70px;top:905.5px;width:370px" />
+<img id="o2" class="o" src="assets/goods.png" alt="" style="left:650px;top:945.5px;width:350px" />
+<img id="o3" class="o" src="assets/consult.png" alt="" style="left:70px;top:1269.5px;width:370px" />
+  </div>
+  <div id="veil"></div>
+  <section id="t1" class="clip txt" data-start="0" data-duration="3" data-track-index="1"><div class="in"><p class="name">건물, 물품, 사업</p><h1>한 회사에<br>맡기세요</h1></div></section>
+  <section id="t2" class="clip txt" data-start="3" data-duration="3" data-track-index="1"><div class="in"><p class="name">시설관리</p><h1>건물의 일상을<br>지킵니다</h1></div></section>
+  <section id="t3" class="clip txt" data-start="6" data-duration="3" data-track-index="1"><div class="in"><p class="name">도소매</p><h1>필요한 물품을<br>찾아 드립니다</h1></div></section>
+  <section id="t4" class="clip txt" data-start="9" data-duration="3" data-track-index="1"><div class="in"><p class="name">경영컨설팅</p><h1>사업을 함께<br>설계합니다</h1></div></section>
+  <section id="t5" class="clip txt" data-start="12" data-duration="4" data-track-index="1"><div class="in"><h1 class="co">디와이119<small>주식회사</small></h1><div class="tel"><p class="name">사업 문의</p><p class="num">010-8259-3933</p></div></div></section>
+  <audio id="music" src="assets/music.mp3" data-start="0" data-duration="16" data-track-index="9"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+const P = [[255,1175.5],[825,1175.5],[255,1504.5],[825,1504.5]], HUB = [540, 1340];
+// 글자: 줄마다 또렷해진다
+["#t2","#t3","#t4","#t5"].forEach((s, i) => tl.fromTo(s + " .in > *", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, stagger: 0.1, ease: "power1.out" }, 3.1 + i * 3));
+// 카메라: 전체 → 시설관리 → 도소매 → 경영컨설팅 → 전체
+[{ x: 4.5, y: -1088.5, scale: 2.1 }, { x: -1192.5, y: -1118.5, scale: 2.1 }, { x: 4.5, y: -1809.5, scale: 2.1 }, { x: 0, y: 0, scale: 1 }].forEach((c, i) => tl.to("#world", { ...c, duration: 1, ease: "power3.inOut" }, 2.55 + i * 3));
+// 첫 화면: 세 사업이 차례로 반응한다
+["#o1","#o2","#o3"].forEach((s, i) => {
+  tl.to(s, { y: -34, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, 0.5 + i * 0.5);
+  tl.to(s, { y: -12, duration: 0.3, ease: "power2.out", yoyo: true, repeat: 1 }, 3.7 + i * 3);
+});
+// 연결: 사업에서 가운데 회사로 길이 이어진다
+[1.9 + 2.2, 7.1, 10.1, 12.9].forEach((t, i) => tl.fromTo("#road" + (i + 1), { strokeDashoffset: 1.002 }, { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, t));
+const flow = (i, t, n, gap) => gsap.utils.toArray(".k" + (i + 1)).forEach((el, j) => {
+  tl.set(el, { opacity: 0, x: P[i][0], y: P[i][1] }, 0);
+  for (let r = 0; r < n.length; r++) {
+    const at = n[r] + j * gap;
+    tl.set(el, { opacity: 1 }, at);
+    tl.fromTo(el, { x: P[i][0], y: P[i][1] }, { x: HUB[0], y: HUB[1], duration: 0.9, ease: "power1.inOut", immediateRender: false }, at);
+    tl.set(el, { opacity: 0 }, at + 0.9);
+  }
+});
+flow(0, 0, [4.5, 13.3], 0.35); flow(1, 0, [7.5, 13.4], 0.35); flow(2, 0, [10.5, 13.5], 0.35); flow(3, 0, [13.6], 0.35);
+tl.fromTo("#phone", { y: -160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "back.out(1.4)" }, 12.6);
+tl.fromTo("#logo", { y: 0 }, { y: -26, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, 13.9);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
