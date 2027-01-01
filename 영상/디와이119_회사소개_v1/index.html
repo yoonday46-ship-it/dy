@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" /><title>디와이119 회사 소개</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Hahmlet"; src: url("assets/fonts/Hahmlet-Variable.woff2") format("woff2"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Hahmlet"; color: #14264a; word-break: keep-all; background: #fff; }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.scene > * { position: absolute; }
+/* 로고의 둥근 타일이 화면을 덮으며 장면이 바뀐다 */
+.tile { left: -860px; top: -440px; width: 2800px; height: 2800px; border-radius: 300px; }
+.blue { background: #d9edf9; } .sand { background: #f8ead6; } .green { background: #e0f0d2; } .white { background: #fff; }
+.txt { left: 120px; top: 320px; width: 768px; }
+h1 { font-weight: 800; font-size: 104px; line-height: 1.2; letter-spacing: -0.02em; }
+.name { font-weight: 800; font-size: 44px; line-height: 1.3; color: #086f92; margin-bottom: 14px; }
+.body { font-weight: 600; font-size: 46px; line-height: 1.45; margin-top: 28px; }
+.big { left: 70px; top: 810px; width: 940px; }
+.row { left: 120px; width: 768px; height: 290px; }
+.row b { position: absolute; left: 0; top: 105px; font-size: 104px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+.row img { position: absolute; right: -110px; top: 0; width: 390px; }
+.pills { left: 120px; top: 690px; display: flex; gap: 14px; }
+.pills span { font-size: 38px; font-weight: 800; background: #fff; border-radius: 28px; padding: 12px 24px 16px; white-space: nowrap; }
+.item { left: 120px; width: 768px; height: 240px; }
+.item img { position: absolute; left: -40px; top: 0; width: 370px; }
+.item b { position: absolute; left: 335px; top: 130px; font-size: 50px; font-weight: 800; line-height: 1.3; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="28" data-width="1080" data-height="1920">
+
+  <section id="s1" class="clip scene" data-start="0" data-duration="4.3" data-track-index="1" style="z-index:1">
+    <div id="r1" class="row" style="top:320px"><b>건물 따로,</b><img src="assets/facility.png" alt="" /></div>
+    <div id="r2" class="row" style="top:645px"><b>물품 따로,</b><img src="assets/goods.png" alt="" /></div>
+    <div id="r3" class="row" style="top:970px"><b>사업 따로?</b><img src="assets/consult.png" alt="" /></div>
+  </section>
+
+  <section id="s2" class="clip scene" data-start="3.7" data-duration="3.6" data-track-index="2" style="z-index:2">
+    <div data-layout-allow-overflow class="tile blue"></div>
+    <div class="txt"><h1>한 회사에<br>맡기세요</h1></div>
+    <img id="logo2" src="assets/logo.png" alt="디와이119 로고" style="left:244px;top:650px;width:540px" />
+    <div id="co2" style="left:120px;width:768px;top:1180px;font-size:60px;line-height:1.1;font-weight:800;text-align:center">디와이119</div>
+  </section>
+
+  <section id="s3" class="clip scene" data-start="6.7" data-duration="4.6" data-track-index="1" style="z-index:3">
+    <div data-layout-allow-overflow class="tile green"></div>
+    <div class="txt"><p class="name">시설관리</p><h1>건물의 일상을<br>지킵니다</h1><p class="body">건물과 시설이 매일 제 역할을<br>하도록 점검하고 관리합니다.</p></div>
+    <img class="big" src="assets/facility.png" alt="" />
+  </section>
+
+  <section id="s4" class="clip scene" data-start="10.7" data-duration="4.6" data-track-index="2" style="z-index:4">
+    <div data-layout-allow-overflow class="tile blue"></div>
+    <div class="txt"><p class="name">도소매</p><h1>필요한 물품을<br>찾아 드립니다</h1><p class="body">기업과 기관에 필요한 제품을<br>찾아 공급합니다.</p></div>
+    <img class="big" src="assets/goods.png" alt="" />
+  </section>
+
+  <section id="s5" class="clip scene" data-start="14.7" data-duration="5.6" data-track-index="1" style="z-index:5">
+    <div data-layout-allow-overflow class="tile sand"></div>
+    <div class="txt"><p class="name">경영컨설팅</p><h1>사업을 함께<br>설계합니다</h1></div>
+    <div class="pills"><span>사업 구조</span><span>정부지원사업</span><span>판로 개척</span></div>
+    <img class="big" src="assets/consult.png" alt="" />
+  </section>
+
+  <section id="s6" class="clip scene" data-start="19.7" data-duration="4.6" data-track-index="2" style="z-index:6">
+    <div data-layout-allow-overflow class="tile white"></div>
+    <div class="txt"><p class="name">새로 넓혀 가는 분야</p></div>
+    <div class="item" style="top:400px"><img src="assets/solar.png" alt="" /><b style="top:100px">태양광·탄소배출권<br>전기난방</b></div>
+    <div class="item" style="top:715px"><img src="assets/card.png" alt="" /><b>웰니스카드</b></div>
+    <div class="item" style="top:1010px"><img src="assets/people.png" alt="" /><b>해외인력</b></div>
+  </section>
+
+  <section id="s7" class="clip scene" data-start="23.7" data-duration="4.3" data-track-index="1" style="z-index:7">
+    <div data-layout-allow-overflow class="tile blue"></div>
+    <img id="logo7" src="assets/logo.png" alt="디와이119 로고" style="left:120px;top:310px;width:250px" />
+    <div id="t7" style="left:120px;top:560px;width:768px"><p style="font-size:84px;line-height:1.2;font-weight:800">디와이119<span style="font-size:44px;margin-left:16px">주식회사</span></p>
+      <p style="font-size:54px;line-height:1.45;font-weight:700;margin-top:30px">건물을 지키고,<br>물품을 공급하고,<br>사업을 함께 설계합니다.</p></div>
+    <div id="c7" style="left:120px;top:1010px;width:660px;background:#fff;border-radius:28px;padding:24px 36px 30px"><p style="font-size:38px;line-height:1.3;font-weight:800;color:#086f92">사업 문의</p><p style="font-size:74px;line-height:1.2;font-weight:800;white-space:nowrap">010-8259-3933</p></div>
+    <img class="end" src="assets/facility.png" alt="" style="left:10px;top:1330px;width:400px" />
+    <img class="end" src="assets/goods.png" alt="" style="left:350px;top:1390px;width:380px" />
+    <img class="end" src="assets/consult.png" alt="" style="left:690px;top:1330px;width:380px" />
+  </section>
+
+  <audio id="music" src="assets/music.mp3" data-start="0" data-duration="28" data-track-index="3"></audio>
+</div>
+<script>
+window.__timelines = window.__timelines || {};
+const tl = gsap.timeline({ paused: true });
+// 1. 셋이 따로 흔들리다가 밀려난다
+["#r1", "#r2", "#r3"].forEach((r, i) => {
+  tl.fromTo(r + " img", { y: 0, rotation: 0 }, { y: -26, rotation: 4, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, 0.5 + i * 1)
+    .fromTo(r, { scale: 1 }, { scale: 1.05, transformOrigin: "left center", duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out" }, 0.5 + i * 1);
+});
+const cover = (s, t, from) => tl.fromTo(s + " .tile", { x: from * 2500, y: 2300, rotation: 40 - from * 30 }, { x: 0, y: 0, rotation: 40, duration: 0.7, ease: "power3.inOut" }, t);
+const rise = (sel, t, st = 0.1) => tl.fromTo(sel, { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: st, ease: "power3.out" }, t);
+const hero = (sel, t, d) => tl.fromTo(sel, { y: 420, scale: 0.7, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.75, ease: "back.out(1.5)" }, t)
+  .to(sel, { y: -28, scale: 1.05, duration: d, ease: "sine.inOut" }, t + 0.75);
+// 2. 한 회사
+cover("#s2", 3.7, 1); rise("#s2 h1", 4.1);
+tl.fromTo("#logo2", { scale: 0.2, rotation: -50, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.8, ease: "back.out(1.7)" }, 4.2); rise("#co2", 4.8);
+// 3~5. 사업 세 가지
+cover("#s3", 6.7, -1); rise("#s3 .txt > *", 7.1); hero("#s3 .big", 7.15, 3.2);
+cover("#s4", 10.7, 1); rise("#s4 .txt > *", 11.1); hero("#s4 .big", 11.15, 3.2);
+cover("#s5", 14.7, -1); rise("#s5 .txt > *", 15.1); hero("#s5 .big", 15.15, 4.2);
+tl.fromTo("#s5 .pills span", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, stagger: 0.5, ease: "back.out(2)" }, 16.3);
+// 6. 새 분야
+cover("#s6", 19.7, 1); rise("#s6 .txt > *", 20.1);
+tl.fromTo("#s6 .item", { x: 260, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.5, ease: "back.out(1.4)" }, 20.5)
+  .fromTo("#s6 .item img", { rotation: -5 }, { rotation: 3, duration: 2.4, stagger: 0.1, ease: "sine.inOut" }, 21.2);
+// 7. 마무리
+cover("#s7", 23.7, -1);
+tl.fromTo("#logo7", { scale: 0.3, rotation: -40, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.7, ease: "back.out(1.7)" }, 24.1);
+rise("#t7 > *", 24.3, 0.2); rise("#c7", 24.9);
+tl.fromTo("#s7 .end", { y: 300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.15, ease: "back.out(1.5)" }, 25.1);
+window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
