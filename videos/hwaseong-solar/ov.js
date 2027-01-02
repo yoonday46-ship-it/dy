@@ -1,0 +1,4 @@
+const {chromium}=require('playwright'),fs=require('fs');const list=process.argv[2].split(',').map(Number),step=+process.argv[3]||1,dir=process.argv[4];
+const D=[6,6.5,7,7.5,7.5,7,7.5,8];(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/ov.html');await p.evaluate(()=>Promise.all([document.fonts.load('40px B','가'),document.fonts.load('800 40px N','가')]));
+for(const s of list){fs.mkdirSync(dir+s,{recursive:true});const A=fs.existsSync(`anch${s}.json`)?JSON.parse(fs.readFileSync(`anch${s}.json`)):{};const n=D[s-1]*24;
+for(let f=step>1?step:1;f<=n;f+=step){const o=`${dir}${s}/${String(f).padStart(4,'0')}.png`;if(fs.existsSync(o))continue;await p.evaluate(([i,t,A])=>{window.A=A||window.A;draw(i,t,window.A)},[s-1,(f-1)/24,f<=step?A:null]);await p.screenshot({path:o,omitBackground:true})}}await b.close()})()
