@@ -4,7 +4,7 @@ from scipy.signal import butter,sosfilt,sosfiltfilt
 from scipy.ndimage import maximum_filter1d,uniform_filter1d
 SR=48000;N=57*SR;S=[0,6,12.5,19.5,27,34.5,41.5,49,57];v=np.zeros(N)
 LV=[0,.6,-.6,.6,0,.9,-.2,.4]                      # 멘트별 목소리 세기(dB)
-MG=[.8,1.0,.5,1.15,.8,.85,.9,1.0]               # 장면별 음악 세기
+MG=[.8,1.0,.42,1.15,.8,.85,.9,1.15]               # 장면별 음악 세기
 DARK=[.35,0,1,0,.25,0,.25,0]                      # 1이면 먹먹하고 차분한 음악
 for i in range(8):
     sr,x=wavfile.read(f'tv_{i+1}.wav');assert sr==SR;x=sosfilt(butter(2,80,'hp',fs=SR,output='sos'),x)
